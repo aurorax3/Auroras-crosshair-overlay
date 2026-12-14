@@ -10,6 +10,11 @@ the target game.
 
 ## Build and run
 
+The Windows setup executable installs the app for the current user under
+`%LOCALAPPDATA%\Programs\Aurora Crosshair Rust` and adds a Start menu shortcut.
+Uninstall it from Windows Installed Apps. Installation and removal leave
+existing crosshair settings in Documents untouched.
+
 Install the Rust stable MSVC toolchain and the Visual Studio C++ build tools
 with a Windows SDK. In a PowerShell terminal, from this directory, run:
 
@@ -25,13 +30,20 @@ the overlay running. To run the overlay directly, use:
 cargo run --release -- --overlay
 ```
 
-`cargo build --release` produces `target\release\aurora-crosshair-rust.exe`.
-Build the in-game DLL separately and place it beside the controller:
+For distribution, build both components with the Microsoft C runtime linked
+statically. Run these commands in the same PowerShell session:
 
 ```powershell
+$env:RUSTFLAGS = '-C target-feature=+crt-static'
+cargo build --release
 cargo build --release --manifest-path ingame\Cargo.toml
 Copy-Item ingame\target\release\aurora_ingame.dll target\release\
 ```
+
+The controller is `target\release\aurora-crosshair-rust.exe`.
+After building both components, compile `installer\AuroraCrosshairRust.iss`
+with Inno Setup 6 to package the controller, in-game DLL, assets and
+dependency notices into a setup executable in `dist`.
 
 To try in-game mode, start the game, select its window under **In-game
 Direct3D 11**, then choose **Attach / Show**. Refresh updates the list of
