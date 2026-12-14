@@ -1,0 +1,10 @@
+[package]
+name = "aurora-crosshair-rust"
+version = "0.1.0"
+edition = "2021"
+description = "Windows crosshair controller and overlay"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
