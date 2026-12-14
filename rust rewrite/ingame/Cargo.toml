@@ -1,0 +1,16 @@
+[package]
+name = "aurora-ingame"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "aurora_ingame"
+crate-type = ["cdylib"]
+
+[dependencies]
+hudhook = { version = "=0.9.3", default-features = false, features = ["dx11"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
